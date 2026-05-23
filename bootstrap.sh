@@ -34,16 +34,37 @@ rsync -a --ignore-existing \
 echo ""
 echo "Bootstrap complete."
 echo ""
-echo "Next steps:"
-echo "  1. Set up credentials:"
-echo "       cp methods/spider-agent-lite/snowflake_credential.example.json \\"
-echo "          methods/spider-agent-lite/snowflake_credential.json"
-echo "       # edit the new file with your Snowflake PAT, then run:"
-echo "       gcloud auth application-default login   # for BigQuery / GA4"
-echo ""
-echo "  2. Install dependencies:"
-echo "       python -m venv .venv && source .venv/bin/activate"
-echo "       pip install -e ."
-echo ""
-echo "  3. Smoke test (3 instances):"
-echo "       python methods/spider-agent-lite/run_batch.py --limit 3 --run-name smoke"
+
+LOCALDB_DIR="spider2-lite/resource/databases/spider2-localdb"
+if [ ! -d "$LOCALDB_DIR" ] || [ -z "$(ls -A "$LOCALDB_DIR" 2>/dev/null)" ]; then
+  cat <<'EOF'
+NOTE: The local SQLite databases (~1.6 GB) are not in the upstream git tree.
+      They are required to run the `local*` instances (the easiest source to
+      start with — no cloud credentials needed).
+
+      Download:
+        https://drive.google.com/file/d/1coEVsCZq-Xvj9p2TnhBFoFTsY-UoYGmG/view
+
+      Then unzip into:
+        spider2-lite/resource/databases/spider2-localdb/
+
+      You can skip this if you only want to run bq*/sf*/ga* instances.
+
+EOF
+fi
+
+cat <<'EOF'
+Next steps:
+  1. Set up credentials for the sources you want to run:
+       cp methods/spider-agent-lite/snowflake_credential.example.json \
+          methods/spider-agent-lite/snowflake_credential.json
+       # edit with your Snowflake PAT, then for BigQuery / GA4:
+       gcloud auth application-default login
+
+  2. Install dependencies:
+       python -m venv .venv && source .venv/bin/activate
+       pip install -e .
+
+  3. Smoke test (3 local SQLite instances, ~1 min):
+       python methods/spider-agent-lite/run_batch.py --limit 3 --run-name smoke
+EOF

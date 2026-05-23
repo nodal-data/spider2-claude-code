@@ -19,7 +19,13 @@ cd spider2-claude-code
 
 ./bootstrap.sh                # clones xlang-ai/Spider2 and overlays it here
 
-# credentials
+# (For local* instances only) download the 1.6 GB SQLite DB pack and unzip into
+#   spider2-lite/resource/databases/spider2-localdb/
+# Direct link:
+#   https://drive.google.com/file/d/1coEVsCZq-Xvj9p2TnhBFoFTsY-UoYGmG/view
+# Skip this if you only want to run bq*/sf*/ga* instances.
+
+# credentials (only for the sources you'll use)
 cp methods/spider-agent-lite/snowflake_credential.example.json \
    methods/spider-agent-lite/snowflake_credential.json
 # edit snowflake_credential.json with your PAT
@@ -58,7 +64,7 @@ Spider2-lite questions span four data sources. You only need to set up the ones
 you want to run against (`run_batch.py` will skip instances whose source isn't
 configured).
 
-- **SQLite (`local*` instances)**: nothing to set up; SQLite files come from the bootstrap.
+- **SQLite (`local*` instances)**: download the 1.6 GB DB pack from [Google Drive](https://drive.google.com/file/d/1coEVsCZq-Xvj9p2TnhBFoFTsY-UoYGmG/view) and unzip into `spider2-lite/resource/databases/spider2-localdb/`. (Upstream Spider2 hosts these out of git.)
 - **BigQuery (`bq*`, `ga*` instances)**: `gcloud auth application-default login`. The driver uses ADC at `~/.config/gcloud/application_default_credentials.json`.
 - **Snowflake (`sf*` instances)**: copy `methods/spider-agent-lite/snowflake_credential.example.json` to `snowflake_credential.json` and fill in a [Programmatic Access Token](https://docs.snowflake.com/en/user-guide/programmatic-access-tokens).
 
