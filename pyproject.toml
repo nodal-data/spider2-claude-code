@@ -1,0 +1,31 @@
+[project]
+name = "spider2-claude-eval"
+version = "0.1.0"
+description = "Run Claude Code on Spider2-Lite questions and feed answers to the official evaluator."
+requires-python = ">=3.10"
+dependencies = [
+    # Used by spider2-lite/evaluation_suite/evaluate.py + evaluate_utils.py.
+    # All five are imported unconditionally at module load, so even a
+    # local-only (SQLite) eval run needs them installed.
+    "pandas>=2.0",
+    "tqdm>=4.65",
+    "google-cloud-bigquery>=3.0",
+    # Needed for BigQuery -> pandas DataFrame conversion (job.result().to_dataframe()).
+    "db-dtypes>=1.2",
+    "duckdb>=0.9",
+    "snowflake-connector-python>=3.0",
+    # Used by methods/spider-agent-lite/session_viewer.py — Streamlit UI for
+    # browsing the captured session.jsonl transcripts in a probeX/ folder.
+    "streamlit>=1.40",
+]
+
+# The driver script (methods/spider-agent-lite/run_claude_code_lite.py) has
+# no third-party dependencies — it's stdlib only and shells out to `claude`.
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+# Metadata-only project; we don't ship a Python package.
+py-modules = []

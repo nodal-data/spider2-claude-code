@@ -1,0 +1,43 @@
+# --- bootstrap.sh artifacts (upstream Spider2 tree) ---
+# Everything that lands on disk via bootstrap.sh is ignored here so the
+# committed repo only ever contains this project's own files. Anything
+# upstream Spider2 ships should be added below if it's not already covered.
+.spider2-upstream/
+spider2-lite/
+spider2-dbt/
+spider2/
+spider-agent/
+evaluation_suite/
+assets/
+methods/spider-agent/
+methods/spider-agent-dbt/
+methods/spider-agent-snow/
+methods/spider-agent-lite/examples/
+methods/spider-agent-lite/logs/
+methods/spider-agent-lite/output/
+
+# Upstream README files we don't want to ship (we have our own).
+/README.md.upstream
+
+# --- credentials (NEVER commit) ---
+methods/spider-agent-lite/snowflake_credential.json
+methods/spider-agent-lite/bigquery_credential.json
+.env
+credentials/
+**/credentials/
+
+# --- run artifacts ---
+runs/
+submissions/
+submission-spider2*.zip
+submission-spider2-lite*/
+
+# --- python / venv ---
+.venv/
+**/__pycache__/
+*.pyc
+*.egg-info/
+
+# --- misc ---
+*.DS_Store
+*.txt
