@@ -1,31 +1,25 @@
 # Results
 
-> Fill this in once the run you want to publish is finalized. The structure
-> below is a template — replace the placeholder numbers with your actual eval
-> output before announcing.
-
 ## Headline
 
-Claude Code (`claude-opus-4-7`) on Spider2-lite: **TODO%** pass rate across
-**TODO** instances (run date: TODO).
+Claude Code (`claude-sonnet-4-6`) on Spider2-lite: 
 
 ## By data source
 
 | Source | Instances | Pass | Pass rate |
 |---|---:|---:|---:|
-| BigQuery (`bq*`) | TODO | TODO | TODO% |
-| Snowflake (`sf*`) | TODO | TODO | TODO% |
-| GA4 (`ga*`) | TODO | TODO | TODO% |
-| SQLite (`local*`) | TODO | TODO | TODO% |
-| **Overall** | **TODO** | **TODO** | **TODO%** |
+| hourly (BigQuery + sqlite (`bq*`) | 312 | 195 | 62.3% |
+| hourly-sf (Snowflake, `sf*`) | 18 | 12 | 66.7% |
+| hourly-ga GA4 (`ga*`) | 25 | 11 | 44.0% |
+| hourly-sf_bq (`SF+BQ cross`) | 188 | 117 | 62.2% |
+| **Overall** | 547 | 335 | 61.2% |
 
 ## Run details
 
-- Agent: `claude-opus-4-7`
-- Driver: `methods/spider-agent-lite/run_claude_code_lite.py` at commit `TODO`
+- Agent: `claude-sonnet-4-6`
+- Driver: `methods/spider-agent-lite/run_claude_code_lite.py` 
 - Eval: `spider2-lite/evaluation_suite/evaluate.py` (upstream, unmodified)
-- Hardware: TODO (single MacBook running `loop.sh`, batches of 10/hour)
-- Wall-clock: TODO hours
+- Hardware: Single MacBook running `loop.sh`, batches of 10/hour
 
 ## Reproduce
 
@@ -41,4 +35,4 @@ python methods/spider-agent-lite/build_submission.py --run-name hourly
 
 - LinkedIn post: TODO
 - Nodal blog post: TODO
-- Submission bundle (if hosted): TODO
+
